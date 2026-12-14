@@ -44,7 +44,7 @@ class Customer:
 
     @email.setter
     def email(self, value):
-        cleaned = value.strip() if isinstance(value, str) else
+        cleaned = value.strip() if isinstance(value, str) else ""
         parts = cleaned.split("@")
         if len(parts) != 2 or not parts[0] or not parts[1]:
             raise ValueError(f"Ogiltig e-post måste innehålla \"@\" med text både före och efter.")
@@ -103,7 +103,52 @@ class CompanyCustomer(Customer):
     
         
 
- 
+class CustomerRegister:
+
+    Customers = [
+        "customer_type"
+        "customer_id"
+        "name"
+        "email"
+        "city"
+        "personal_id"
+        "företagsnummer"
+
+
+    ]
+
+    def __init__(self):
+        self._customers = {}
+
+    def add(self, customer):
+        if customer.customer_id in self._customers:
+            raise DuplicateCustomerError(customer.customer_id)
+        self._customers[customer.customer_id] = customer
+
+    def remove(self, customer_id):
+        """Tar bort en kund på id och returnerar True vid träff"""
+
+        if customer_id in self._customers:
+            del self._customers[customer_id]
+            return True
+        return False
+
+    def search_by_name(self, search_text):
+        """Returnerar en lista med kunder vars namn innehåller söktexten."""
+        query = search_text.strip().lower()
+        if not query:
+            return []
+        return [c for c in self._customers.values() if query in c.name.lower()]
+
+    def list_all(self):
+        """Returnerar en lista med alla kunder."""
+        return list(self._customers.values())
+
+
+    
+
+    
+
 
 
     
