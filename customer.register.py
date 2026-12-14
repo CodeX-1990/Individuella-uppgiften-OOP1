@@ -105,7 +105,7 @@ class CompanyCustomer(Customer):
 
 class CustomerRegister:
 
-    Customers = [
+    HEADERS = [
         "customer_type"
         "customer_id"
         "name"
@@ -114,8 +114,8 @@ class CustomerRegister:
         "personal_id"
         "företagsnummer"
 
+        ]
 
-    ]
 
     def __init__(self):
         self._customers = {}
@@ -145,8 +145,60 @@ class CustomerRegister:
         return list(self._customers.values())
 
 
-    
+    def save_to_csv(self, filename):
+        try:
+            with open(filename, mode="w", newline="", encoding="utf-8") as file:
+                writer = csv.DictWriter(file, fieldnames=self.HEADERS)
+                writer.writeheader()
 
+                for customer in self._customers.values():
+                    c_type = customer.get_type()
+                    writer.writerow(
+                        {
+                            "customer_type": c_type,
+                            "customer_id": customer.customer_id,
+                            "name": customer.name,
+                            "email": customer.email,
+                            "city": customer.city,
+                            "personal_id": customer.personal_id if c_type == "privat" else "",
+                            "företagsnummer": customer.företagsnummer if c_type == "organisationen" else "",
+                
+                        }
+                    )
+
+        except OSError as error:
+            print(f"Fel vid sparande till CSV: '{filename}' ({error}).")
+
+
+    def load_from_csv(self, filename):
+        try:
+            with open(filename, mode="r", newline="", encoding="utf-8") as file:
+                reader = csv.DictReader(file)
+                for row in reader:
+                    c_type = row["customer_type"]
+                    if c_type == "privat":
+                        customer = PrivateCustomer(
+                            row["customer_id"],
+                            row["name"],
+                            row["email"],
+                            row["city"],
+                            row["personal_id"]
+                        )
+                    elif c_type == "organisationen":
+                        customer = CompanyCustomer(
+                            row["customer_id"],
+                            row["name"],
+                            row["email"],
+                            row["city"],
+                            row["företagsnummer"]
+                        )
+                    else:
+                        continue  # Skip unknown customer types
+
+                    self.add(customer)
+
+        except OSError as error:
+            print(f"Fel vid läsning från CSV: '{filename}' ({error}).")
     
 
 
