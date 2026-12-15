@@ -1,4 +1,6 @@
 
+import csv
+
 class DuplicateCustomerError(Exception):
 
     def __init__(self, customer_id):
@@ -16,7 +18,7 @@ class Customer:
 
 
     @property
-    def customer(self):
+    def customer_id(self):
         return self._customer_id
 
     @customer_id.setter
