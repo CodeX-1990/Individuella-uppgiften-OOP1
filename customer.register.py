@@ -176,31 +176,47 @@ class CustomerRegister:
         try:
             with open(filename, mode="r", newline="", encoding="utf-8") as file:
                 reader = csv.DictReader(file)
-                for row in reader:
-                    c_type = row["customer_type"]
-                    if c_type == "privat":
-                        customer = PrivateCustomer(
-                            row["customer_id"],
-                            row["name"],
-                            row["email"],
-                            row["city"],
-                            row["personal_id"]
-                        )
-                    elif c_type == "organisationen":
-                        customer = CompanyCustomer(
-                            row["customer_id"],
-                            row["name"],
-                            row["email"],
-                            row["city"],
-                            row["företagsnummer"]
-                        )
-                    else:
-                        continue  # Skip unknown customer types
+                loaded = {}
 
-                    self.add(customer)
+                for line_number, row in enumerate(reader, start=2):
+                    try:
+                        c_type = row["customer_type"].strip().lower()
+                        if c_type == "privat":
+                            customer = PrivateCustomer(
+                                row["customer_id"],
+                                row["name"],
+                                row["email"],
+                                row["city"],
+                                row["personal_id"],
+                            )
+                        elif c_type == "organisationen":
+                            customer = CompanyCustomer(
+                                row["customer_id"],
+                                row["name"],
+                                row["email"],
+                                row["city"],
+                                row["företagsnummer"],
+                            )
+                        else:
+                            raise ValueError(f"Okänd kundtyp '{c_type}'.")
 
+
+                        if customer.customer_id in loaded:
+                            raise DuplicateCustomerError(customer.customer_id)
+                        loaded[customer.customer_id] = customer
+
+                    except (ValueError, DuplicateCustomerError) as error:
+                        print(f"Fel på rad {line_number} i '{filename}': {error}")
+                        return
+                
+                self._customers = loaded
+                print(f"Lyckades läsa in {len(self._customers)} kunder från '{filename}'.")
+
+        
+        except FileNotFoundError:
+            print(f"Fel: Filen '{filename}' hittades inte.")        
         except OSError as error:
-            print(f"Fel vid läsning från CSV: '{filename}' ({error}).")
+            print(f"Fel vid läsning av '{filename}': {error}")
     
 
 
