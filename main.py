@@ -26,7 +26,7 @@ def main():
         choice = input("Välj: ").strip()
 
         if choice == "1":
-            customer_type = input("Ange kundtyp (privat/organisationen): ").strip().lower()
+            customer_type = input("Ange kundtyp (privat/organisation): ").strip().lower()
             customer_id = input("Ange kund-ID: ")
             name = input("Ange namn: ")
             email = input("Ange e-post: ")
@@ -37,11 +37,11 @@ def main():
                 if customer_type == "privat":
                     personal_id = input("Ange personnummer: ")
                     customer = PrivateCustomer(customer_id, name, email, city, personal_id)
-                elif customer_type == "organisationen":
+                elif customer_type == "organisation":
                     företagsnummer = input("Ange företagsnummer: ")
                     customer = CompanyCustomer(customer_id, name, email, city, företagsnummer)
                 else:
-                    print("Ogiltig kundtyp. Välj 'privat' eller 'organisationen'.")
+                    print("Ogiltig kundtyp. Välj 'privat' eller 'organisation'.")
                     continue
 
                 register.add(customer)

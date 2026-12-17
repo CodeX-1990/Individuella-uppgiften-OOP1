@@ -86,7 +86,7 @@ class PrivateCustomer(Customer):
         return "privat"
 
     def __str__(self):
-        return f"{super().__str__()}  Privat (Personnumnmer: {self.personal_id})"
+        return f"{super().__str__()}  Privat (Personnummer: {self.personal_id})"
 
 
 class CompanyCustomer(Customer):
@@ -94,14 +94,14 @@ class CompanyCustomer(Customer):
     def __init__(self, customer_id, name, email, city, företagsnummer):
         super().__init__(customer_id, name, email, city)
         if not isinstance(företagsnummer, str) or not företagsnummer.strip():
-            raise ValueError("Företagsnummer får inte vara tomt för organisationen.")
+            raise ValueError("Företagsnummer får inte vara tomt för organisation.")
         self.företagsnummer = företagsnummer.strip()
 
     def get_type(self):
-        return "organisationen"
+        return "organisation"
 
     def __str__(self):
-        return f"{super().__str__()} Organisationen (Företagsnummer: {self.företagsnummer})"
+        return f"{super().__str__()} Organisation (Företagsnummer: {self.företagsnummer})"
     
         
 
@@ -155,18 +155,18 @@ class CustomerRegister:
 
                 for customer in self._customers.values():
                     c_type = customer.get_type()
-                    writer.writerow(
-                        [
+                    writer.writerow
+                    [
                             c_type,
                             customer.customer_id,
                             customer.name,
                             customer.email,
                             customer.city,
                             customer.personal_id if c_type == "privat" else "",
-                            customer.företagsnummer if c_type == "organisationen" else "",
+                            customer.företagsnummer if c_type == "organisation" else "",
                 
-                        ]
-                    )
+                      ]
+                    
 
         except OSError as error:
             print(f"Fel vid sparande till CSV: '{filename}' ({error}).")
@@ -189,7 +189,7 @@ class CustomerRegister:
                                 row["city"],
                                 row["personal_id"],
                             )
-                        elif c_type == "organisationen":
+                        elif c_type == "organisation":
                             customer = CompanyCustomer(
                                 row["customer_id"],
                                 row["name"],
