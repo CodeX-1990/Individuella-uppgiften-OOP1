@@ -156,16 +156,16 @@ class CustomerRegister:
                 for customer in self._customers.values():
                     c_type = customer.get_type()
                     writer.writerow(
-                        {
-                            "customer_type": c_type,
-                            "customer_id": customer.customer_id,
-                            "name": customer.name,
-                            "email": customer.email,
-                            "city": customer.city,
-                            "personal_id": customer.personal_id if c_type == "privat" else "",
-                            "företagsnummer": customer.företagsnummer if c_type == "organisationen" else "",
+                        [
+                            c_type,
+                            customer.customer_id,
+                            customer.name,
+                            customer.email,
+                            customer.city,
+                            customer.personal_id if c_type == "privat" else "",
+                            customer.företagsnummer if c_type == "organisationen" else "",
                 
-                        }
+                        ]
                     )
 
         except OSError as error:
