@@ -1,11 +1,11 @@
 customer_type,customer_id,name,email,city,personal_id,företagsnummer
 privat,C001,Anna Holm,anna@exempel.se,Malmö,19900101-0001,
-organisationen,C002,Nordform AB,info@nordform.se,Lund,,556000-0001
+organisation,C002,Nordform AB,info@nordform.se,Lund,,556000-0001
 privat,C003,Erik Lindqvist,erik@exempel.se,Stockholm,19850412-2314,
-organisationen,C004,Sydbygg AB,kontakt@sydbygg.se,Helsingborg,,556123-4567
+organisation,C004,Sydbygg AB,kontakt@sydbygg.se,Helsingborg,,556123-4567
 privat,C005,Sara Bergström,sara@exempel.se,Göteborg,19921108-4422,
-organisationen,C006,Kustens Logistik AB,order@kustlogistik.se,Halmstad,,556987-6543
+organisation,C006,Kustens Logistik AB,order@kustlogistik.se,Halmstad,,556987-6543
 privat,C007,Johan Nyström,johan@exempel.se,Uppsala,19780325-1199,
-organisationen,C008,Dalarnas Teknik AB,support@dalateknik.se,Falun,,556333-8899
+organisation,C008,Dalarnas Teknik AB,support@dalateknik.se,Falun,,556333-8899
 privat,C009,Maja Svensson,maja@exempel.se,Växjö,20010719-7788,
-organisationen,C010,Norrlands Energi AB,kundtjanst@norrenergi.se,Umeå,,556444-1122
+organisation,C010,Norrlands Energi AB,kundtjanst@norrenergi.se,Umeå,,556444-1122

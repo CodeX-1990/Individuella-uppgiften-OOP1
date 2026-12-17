@@ -150,8 +150,8 @@ class CustomerRegister:
     def save_to_csv(self, filename):
         try:
             with open(filename, mode="w", newline="", encoding="utf-8") as file:
-                writer = csv.DictWriter(file, fieldnames=self.HEADERS)
-                writer.writeheader()
+                writer = csv.writer(file)
+                writer.writeheader(self.HEADERS)
 
                 for customer in self._customers.values():
                     c_type = customer.get_type()
