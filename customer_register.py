@@ -155,8 +155,7 @@ class CustomerRegister:
 
                 for customer in self._customers.values():
                     c_type = customer.get_type()
-                    writer.writerow
-                    [
+                    writer.writerow([
                             c_type,
                             customer.customer_id,
                             customer.name,
@@ -165,7 +164,7 @@ class CustomerRegister:
                             customer.personal_id if c_type == "privat" else "",
                             customer.företagsnummer if c_type == "organisation" else "",
                 
-                      ]
+                      ])
                     
 
         except OSError as error:
