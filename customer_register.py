@@ -108,13 +108,13 @@ class CompanyCustomer(Customer):
 class CustomerRegister:
 
     HEADERS = [
-        "customer_type"
-        "customer_id"
-        "name"
-        "email"
-        "city"
-        "personal_id"
-        "företagsnummer"
+        "customer_type",
+        "customer_id",
+        "name",
+        "email",
+        "city",
+        "personal_id",
+        "företagsnummer",
 
         ]
 
@@ -154,15 +154,15 @@ class CustomerRegister:
                 writer.writerow(self.HEADERS)
 
                 for customer in self._customers.values():
-                    c_type = customer.get_type()
+                    customer_type = customer.get_type()
                     writer.writerow([
-                            c_type,
-                            customer.customer_id,
-                            customer.name,
-                            customer.email,
-                            customer.city,
-                            customer.personal_id if c_type == "privat" else "",
-                            customer.företagsnummer if c_type == "organisation" else "",
+                        customer_type,
+                        customer.customer_id,
+                        customer.name,
+                        customer.email,
+                        customer.city,
+                        customer.personal_id if customer_type == "privat" else "",
+                        customer.företagsnummer if customer_type == "organisation" else "",
                 
                       ])
                     
@@ -179,8 +179,8 @@ class CustomerRegister:
 
                 for line_number, row in enumerate(reader, start=2):
                     try:
-                        c_type = row["customer_type"].strip().lower()
-                        if c_type == "privat":
+                        customer_type = row["customer_type"].strip().lower()
+                        if customer_type == "privat":
                             customer = PrivateCustomer(
                                 row["customer_id"],
                                 row["name"],
@@ -188,7 +188,7 @@ class CustomerRegister:
                                 row["city"],
                                 row["personal_id"],
                             )
-                        elif c_type == "organisation":
+                        elif customer_type == "organisation":
                             customer = CompanyCustomer(
                                 row["customer_id"],
                                 row["name"],
@@ -197,7 +197,7 @@ class CustomerRegister:
                                 row["företagsnummer"],
                             )
                         else:
-                            raise ValueError(f"Okänd kundtyp '{c_type}'.")
+                            raise ValueError(f"Okänd kundtyp '{customer_type}'.")
 
 
                         if customer.customer_id in loaded:

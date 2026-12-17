@@ -80,7 +80,7 @@ def main():
         elif choice == "5":
             register.save_to_csv(Csv_file)
             print(f"Registret sparades till '{Csv_file}'.")
-        
+            break
         elif choice == "6":
             register.load_from_csv(Csv_file)
 
