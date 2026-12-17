@@ -1,4 +1,4 @@
-customer_type,customer_id,name,email,city,personal_id,företagsnummer
+customer_type,customer_id,name,email,city,personal_id,org_number
 privat,C001,Anna Holm,anna@exempel.se,Malmö,19900101-0001,
 organisation,C002,Nordform AB,info@nordform.se,Lund,,556000-0001
 privat,C003,Erik Lindqvist,erik@exempel.se,Stockholm,19850412-2314,

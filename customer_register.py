@@ -151,7 +151,7 @@ class CustomerRegister:
         try:
             with open(filename, mode="w", newline="", encoding="utf-8") as file:
                 writer = csv.writer(file)
-                writer.writeheader(self.HEADERS)
+                writer.writerow(self.HEADERS)
 
                 for customer in self._customers.values():
                     c_type = customer.get_type()
